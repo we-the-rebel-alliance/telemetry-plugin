@@ -25,7 +25,7 @@ interface ManifestPkg {
 
 const pkg = JSON.parse(read("package.json")) as ManifestPkg
 
-test("manifest and docs agree on OpenCode 2.6.7 and plugin-contract v0.8.3", () => {
+test("manifest and docs agree on OpenCode 2.6.7 and plugin-contract v0.8.4", () => {
   const host = pkg.capabilities?.plugin?.host
   assert.equal(host?.opencode, "2.6.7")
   assert.deepEqual(host?.tested, [])
@@ -36,14 +36,14 @@ test("manifest and docs agree on OpenCode 2.6.7 and plugin-contract v0.8.3", () 
     readonly packages?: Record<string, { readonly version?: string; readonly resolved?: string }>
   }
   const contract = lock.packages?.["node_modules/@we-the-rebel-alliance/plugin-contract"]
-  assert.equal(contract?.version, "0.8.3")
+  assert.equal(contract?.version, "0.8.4")
   const commit = /#([0-9a-f]{40})$/.exec(String(contract?.resolved))?.[1]
   assert.ok(commit !== undefined)
 
   for (const page of pages()) {
     const text = read(page)
     for (const found of text.matchAll(/plugin-contract` v(\d+\.\d+\.\d+)/g)) {
-      assert.equal(found[1], "0.8.3", `${page} names plugin-contract v${found[1]}`)
+      assert.equal(found[1], "0.8.4", `${page} names plugin-contract v${found[1]}`)
     }
   }
 })
