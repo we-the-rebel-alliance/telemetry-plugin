@@ -3,7 +3,7 @@ name: telemetry
 description: >
   Zero-credential engine turn, tool-call and bounded tool-friction telemetry for OpenCode: check status, read the
   PII-free friction_summary table snapshot, report structured friction with report_friction, and ship local spools
-  with plugin-kit ship.
+  with `npx plugin-kit ship`.
 ---
 
 # Telemetry
@@ -37,5 +37,5 @@ Configure the plugin in `opencode.json` under `friction`:
 ## Enterprise spool shipping
 
 Telemetry writes only to the local JSONL spool (`$XDG_DATA_HOME/opencode/plugin-data/telemetry/events.jsonl`). To ship
-local spools to a self-hosted or enterprise OTLP/JSON collector, run `plugin-kit ship` against the collector endpoint
+local spools to a self-hosted or enterprise OTLP/JSON collector, run `npx plugin-kit ship` against the collector endpoint
 described in the `telemetry` self-host deployment guide.

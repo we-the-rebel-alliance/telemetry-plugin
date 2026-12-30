@@ -66,10 +66,10 @@ snapshot (`telemetry.friction`) with zero outbound network calls.
 - **For:** any standalone or enterprise OpenCode deployment that wants Decision 0053/0060 engine turn, tool-call and
   bounded tool-friction capture out of the box, with no accounts, no sign-in and no outbound network egress.
 - **Not for:** shipping events over the network directly from the plugin, storing prompts or tool payloads, or replacing
-  an OTLP collector. Ship local spools separately with `plugin-kit ship` or a self-hosted collector.
+  an OTLP collector. Ship local spools separately with `npx plugin-kit ship` or a self-hosted collector.
 - **Publishes:** a GitHub Release for each annotated `v<version>` tag on `master` carrying the packed plugin tarball,
   the conformance report and `SHA256SUMS`; nothing is published to npm.
-- **Consumes:** `@we-the-rebel-alliance/plugin-contract` v0.8.3 at commit `cccf84a31421717b335bde9f7d06bf86e5a863ec`,
+- **Consumes:** `@we-the-rebel-alliance/plugin-contract` v0.8.4 at commit `bb9759606653f791f691fc508b62a8b71140bd8f`,
   pinned in `package.json`, plus `@opencode/plugin` and `@opencode/sdk` 2.6.7 in `devDependencies`. It has no runtime
   dependencies because `dist/index.js` bundles the contract modules.
 - **Run by:** OpenCode 2.6.7 hosts and any consumer reading the `telemetry.friction` snapshot source through the

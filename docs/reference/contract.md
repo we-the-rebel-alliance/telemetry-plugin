@@ -1,7 +1,7 @@
 # Contract
 
 Telemetry implements [plugin-contract](https://github.com/we-the-rebel-alliance/plugin-contract) v2
-(`@we-the-rebel-alliance/plugin-contract` v0.8.3 at commit `cccf84a31421717b335bde9f7d06bf86e5a863ec`) targeting
+(`@we-the-rebel-alliance/plugin-contract` v0.8.4 at commit `bb9759606653f791f691fc508b62a8b71140bd8f`) targeting
 OpenCode `2.6.7`.
 
 ## Boundary
@@ -13,7 +13,7 @@ OpenCode `2.6.7`.
   or tool payloads.
 - **Publishes:** a GitHub Release per annotated `v<version>` tag carrying the packed tarball, conformance report and
   `SHA256SUMS`; nothing to npm.
-- **Consumes:** `@we-the-rebel-alliance/plugin-contract` v0.8.3, `@opencode/plugin` 2.6.7 and `@opencode/sdk` 2.6.7
+- **Consumes:** `@we-the-rebel-alliance/plugin-contract` v0.8.4, `@opencode/plugin` 2.6.7 and `@opencode/sdk` 2.6.7
   (build and test dependencies only; zero runtime dependencies).
 - **Run by:** OpenCode 2.6.7 hosts and any contract consumer reading `telemetry.friction`.
 
