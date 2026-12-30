@@ -1,0 +1,24 @@
+{
+  "type": "tool.friction@1",
+  "data": {
+    "attempts": 2,
+    "blocked": false,
+    "bound": true,
+    "category": "confusing_schema",
+    "error_code": "input_invalid",
+    "note": "fixture friction note",
+    "operation": "search",
+    "param": "query",
+    "plugin": "example-plugin",
+    "service": "example-plugin",
+    "suppressed": 0,
+    "tool": "search_web",
+    "workaround": "fetch_page"
+  },
+  "attributes": {},
+  "pseudonyms": {
+    "acct": "acct_p_dzYI7t38pqZVpMpwnYn5cZ",
+    "session": "session_p_rTXCm6zIcWRxT2zI7417qz",
+    "turn": "turn_p_EA7OGdRWp0o8igD0RqSHDf"
+  }
+}

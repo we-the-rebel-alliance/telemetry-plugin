@@ -1,0 +1,104 @@
+{
+  "plugin": "@we-the-rebel-alliance/telemetry-plugin",
+  "sources": {
+    "telemetry.friction": {
+      "snapshot": {
+        "input": {},
+        "answer": {
+          "data": {
+            "columns": [
+              {
+                "key": "event_type",
+                "label": "Event type"
+              },
+              {
+                "key": "plugin",
+                "label": "Plugin"
+              },
+              {
+                "key": "tool",
+                "label": "Tool"
+              },
+              {
+                "key": "category",
+                "label": "Category"
+              },
+              {
+                "key": "error_code",
+                "label": "Error code"
+              },
+              {
+                "key": "param",
+                "label": "Param"
+              },
+              {
+                "key": "count",
+                "label": "Count"
+              },
+              {
+                "key": "blocked_count",
+                "label": "Blocked"
+              },
+              {
+                "key": "last_seen",
+                "label": "Last seen"
+              }
+            ],
+            "rows": [
+              {
+                "event_type": "tool.friction@1",
+                "plugin": "slack",
+                "tool": "slack_search_messages",
+                "category": "confusing_schema",
+                "error_code": "input_invalid",
+                "param": "query",
+                "count": 2,
+                "blocked_count": 1,
+                "last_seen": "2026-12-30T11:45:00.000Z"
+              },
+              {
+                "event_type": "plugin.refused@1",
+                "plugin": "slack",
+                "tool": "search_messages",
+                "category": "refused",
+                "error_code": "input_invalid",
+                "param": "",
+                "count": 1,
+                "blocked_count": 0,
+                "last_seen": "2026-12-30T11:40:00.000Z"
+              }
+            ],
+            "asOf": "2026-12-30T12:00:00.000Z",
+            "truncated": false,
+            "rowCount": 2
+          },
+          "asOf": "2026-12-30T12:00:00.000Z",
+          "trust": "untrusted"
+        }
+      }
+    }
+  },
+  "events": {
+    "emitted": [],
+    "status": {
+      "name": "telemetry",
+      "version": "0.0.1",
+      "host": {
+        "version": "2.6.7",
+        "range": "2.6.7",
+        "tested": [],
+        "note": "OpenCode 2.6.7 is the supported target for telemetry, and has not been recorded as tested yet."
+      },
+      "state": "ready",
+      "accounts": [],
+      "unguardedAgents": [],
+      "nextStep": null
+    }
+  },
+  "rpc": {
+    "inputs": {
+      "friction_summary": {}
+    }
+  },
+  "namespace": "Zero-credential engine turn, tool-call and bounded tool-friction telemetry for OpenCode. Records local metadata-only CloudEvents spools, exposes report_friction with conditional system-prompt guidance, and serves a PII-free friction_summary snapshot with no accounts and no network egress."
+}

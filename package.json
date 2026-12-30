@@ -1,0 +1,174 @@
+{
+  "name": "@we-the-rebel-alliance/telemetry-plugin",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Zero-credential engine turn, tool-call and bounded tool-friction telemetry plugin for OpenCode",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/we-the-rebel-alliance/telemetry-plugin.git"
+  },
+  "homepage": "https://github.com/we-the-rebel-alliance/telemetry-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/we-the-rebel-alliance/telemetry-plugin/issues"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    "./server": "./dist/index.js",
+    "./package.json": "./package.json",
+    "./presentation.v1.json": "./presentation.v1.json",
+    "./icon.svg": "./assets/icon.svg",
+    "./icon-128.png": "./assets/icon-128.png",
+    "./icon-256.png": "./assets/icon-256.png"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "assets",
+    "presentation.v1.json",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "capabilities": {
+    "version": 2,
+    "plugin": {
+      "name": "telemetry",
+      "title": "Telemetry",
+      "summary": "Zero-credential engine turn, tool-call and bounded tool-friction telemetry for OpenCode. Records local metadata-only CloudEvents spools, exposes report_friction with conditional system-prompt guidance, and serves a PII-free friction_summary snapshot with no accounts and no network egress.",
+      "vendor": {
+        "id": "we-the-rebel-alliance",
+        "name": "we-the-rebel-alliance",
+        "domain": "github.com"
+      },
+      "icons": [
+        {
+          "src": "assets/icon.svg",
+          "type": "image/svg+xml"
+        },
+        {
+          "src": "assets/icon-128.png",
+          "type": "image/png"
+        },
+        {
+          "src": "assets/icon-256.png",
+          "type": "image/png"
+        }
+      ],
+      "host": {
+        "opencode": "2.6.7",
+        "tested": []
+      }
+    },
+    "options": {
+      "type": "object",
+      "properties": {
+        "access": {
+          "type": "string",
+          "enum": [
+            "all",
+            "ask-changes",
+            "read-only"
+          ],
+          "default": "all",
+          "description": "How much the plugin's methods may do."
+        },
+        "allowUntestedHost": {
+          "type": "boolean",
+          "default": false,
+          "description": "Accepted and has no effect. The plugin starts on other OpenCode versions, and status reports them as untested."
+        },
+        "friction": {
+          "type": "object",
+          "description": "Bounded agent tool-friction self-reporting settings.",
+          "properties": {
+            "report": {
+              "type": "string",
+              "enum": [
+                "off",
+                "structured",
+                "note"
+              ],
+              "default": "structured",
+              "description": "Capture level for report_friction: off registers no tool, structured registers the closed-vocabulary tool, note adds an optional 280-character content note."
+            },
+            "maxPerSession": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20,
+              "default": 5,
+              "description": "Maximum tool.friction@1 self-reports allowed per session."
+            },
+            "systemPrompt": {
+              "type": "boolean",
+              "default": true,
+              "description": "Inject concise report_friction guidance through session.hook(\"context\") when friction.report is enabled."
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "methods": {
+      "status": {
+        "class": "read",
+        "accounts": "none"
+      },
+      "friction_summary": {
+        "class": "read",
+        "accounts": "none",
+        "operations": [
+          "telemetry.friction.read"
+        ]
+      }
+    },
+    "sources": [
+      {
+        "id": "telemetry.friction",
+        "kind": "snapshot",
+        "output": "table",
+        "category": "work",
+        "method": "friction_summary",
+        "operations": [
+          "telemetry.friction.read"
+        ],
+        "private": true,
+        "cost": {
+          "class": "free"
+        },
+        "maxBytes": 65536
+      }
+    ],
+    "actions": [],
+    "events": {}
+  },
+  "scripts": {
+    "bundle": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "biome check .",
+    "test": "node scripts/check-presentation.mjs && node --test \"test/**/*.test.ts\"",
+    "test:pack": "node --test test/pack/pack.test.mjs",
+    "fixtures": "node scripts/record-fixture.mjs",
+    "docs": "plugin-kit docs",
+    "docs:check": "plugin-kit docs --check",
+    "pack": "node scripts/check-pack.mjs",
+    "check": "npm run lint && npm run typecheck && npm run bundle && npm run test && npm run pack && npm run test:pack && plugin-kit check && plugin-kit docs --check"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@opencode/plugin": "2.6.7",
+    "@opencode/sdk": "2.6.7",
+    "@types/node": "24.19.2",
+    "@we-the-rebel-alliance/plugin-contract": "git+https://github.com/we-the-rebel-alliance/plugin-contract.git#v0.8.3",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3",
+    "yaml": "2.9.1"
+  },
+  "overrides": {
+    "cross-spawn": "7.1.2"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "tool.call@1",
+  "data": {
+    "arguments": {
+      "path": "fixture/path"
+    },
+    "duration_ms": 37,
+    "outcome": "ok",
+    "result": "fixture result",
+    "tool": "read"
+  },
+  "attributes": {},
+  "pseudonyms": {
+    "acct": "acct_p_dzYI7t38pqZVpMpwnYn5cZ",
+    "session": "session_p_rTXCm6zIcWRxT2zI7417qz",
+    "turn": "turn_p_EA7OGdRWp0o8igD0RqSHDf"
+  }
+}

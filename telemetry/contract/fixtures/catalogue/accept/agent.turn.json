@@ -1,0 +1,16 @@
+{
+  "type": "agent.turn@1",
+  "data": {
+    "completion": "fixture completion, not a real one",
+    "outcome": "ok",
+    "prompt": "fixture prompt, not a real one"
+  },
+  "attributes": {},
+  "pseudonyms": {
+    "acct": "acct_p_dzYI7t38pqZVpMpwnYn5cZ",
+    "host": "host_p_Sll-NR-h2l9T8hIr7p9Ipt",
+    "agent": "agent_p_lvFQ-0uoJ9zjKPFBBU0Lsb",
+    "session": "session_p_rTXCm6zIcWRxT2zI7417qz",
+    "turn": "turn_p_EA7OGdRWp0o8igD0RqSHDf"
+  }
+}

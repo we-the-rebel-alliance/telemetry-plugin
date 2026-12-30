@@ -1,0 +1,3 @@
+# The contract's forbidden scan, and why each allowance is here. One reason a line: <path>:<pattern> <reason>
+
+# This file holds no allowance. The brand guard's own allowlist is `scripts/brand-allowlist.json`, and it is empty.
